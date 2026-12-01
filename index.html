@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123d2b">
+<title>24 дня до Рождества — семейный адвент-календарь</title>
+<style>
+:root{--forest:#123d2b;--forest2:#1d6544;--gold:#f2d58b;--cream:#fff7e8;--red:#c52e3b;--yellow:#e8bd48;--green:#28794f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;background:radial-gradient(ellipse at top,#286447 0,#123d2b 55%,#09271c 100%);font-family:Georgia,"Times New Roman",serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:35px 35px}
+main{width:min(920px,94%);margin:0 auto;padding:34px 0 42px;position:relative}
+header{text-align:center;padding:12px 10px 24px}
+.kicker{font:700 .76rem/1.5 system-ui,sans-serif;letter-spacing:.24em;color:var(--gold)}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:12px 0;color:#fff4d8;text-shadow:0 3px 20px #0006}
+.subtitle{font:1rem/1.6 system-ui,sans-serif;color:#e8dcc2;max-width:560px;margin:12px auto}
+.year{display:inline-block;margin-top:8px;padding:7px 15px;border:1px solid #d6b66c88;border-radius:30px;color:var(--gold);font:700 .75rem system-ui,sans-serif;letter-spacing:.15em}
+.calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px}
+.door{min-height:116px;border:1px solid #ffffff36;border-radius:15px;color:white;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 7px 15px #0003;transition:transform .18s,filter .18s;background:var(--green);font-family:inherit}
+.door:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.08)}
+.door:focus-visible,.close:focus-visible{outline:3px solid white;outline-offset:3px}
+.door .num{font:bold clamp(1.4rem,3vw,2rem) system-ui,sans-serif}
+.door .icon{font-size:1.55rem}
+.door .state{font:700 .58rem system-ui,sans-serif;letter-spacing:.08em}
+.door.past,.door.opened{background:var(--yellow);color:#49320a;border-color:#ffe69a}
+.door.today{background:var(--red);border-color:#ff9da4;box-shadow:0 0 0 2px #ff9da433,0 8px 18px #0004}
+.door.future{background:var(--green);cursor:not-allowed;opacity:.96}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:16px 8px 4px;font: .78rem system-ui,sans-serif;color:#f8ebd0}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.dot.yellow{background:var(--yellow)}.dot.red{background:var(--red)}.dot.green{background:var(--green)}
+footer{text-align:center;color:#e8dcc2;font: .8rem/1.6 system-ui,sans-serif;margin:20px auto 0}
+.overlay{position:fixed;inset:0;background:#061b14c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.overlay.show{display:flex}
+.modal{width:min(490px,100%);background:var(--cream);color:#493925;border-radius:22px;padding:25px 24px 22px;box-shadow:0 22px 70px #0008;position:relative;text-align:center;border:3px solid #e6c77e}
+.close{position:absolute;right:13px;top:11px;border:0;background:transparent;color:#765a35;font-size:1.6rem;cursor:pointer}
+.modal .date{font:700 .72rem system-ui,sans-serif;letter-spacing:.12em;color:#a16a20}
+.modal .emoji{font-size:2.5rem;margin:10px 0 2px}
+.modal h2{color:#8d2631;font-size:1.9rem;margin:5px 25px 8px}
+.modal h3{font:700 1rem system-ui,sans-serif;color:#a16a20;margin:0 0 16px}
+.modal p{font:1.03rem/1.65 system-ui,sans-serif;margin:0 0 16px}
+.note{font-style:italic!important;color:#9a6b32;font-size:.88rem!important}
+.done{border:0;border-radius:30px;background:#246b47;color:white;padding:12px 20px;font:700 .9rem system-ui,sans-serif;cursor:pointer}
+.smallprint{font-size:.72rem;color:#c7d7ca;margin-top:12px}
+@media(max-width:520px){main{padding-top:20px}.calendar{gap:8px;padding:5px}.door{min-height:91px;border-radius:11px}.door .state{font-size:.49rem}.legend{gap:11px;font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">✨ НАШЕ СЕМЕЙНОЕ РОЖДЕСТВО ✨</div>
+  <h1>24 дня до чуда</h1>
+  <p class="subtitle">Каждый день — маленькое приключение вместе. Открывайте окошки, выполняйте задания и создавайте общие воспоминания ❤️</p>
+  <div class="year">ДЕКАБРЬ 2026</div>
+</header>
+<section class="calendar" id="calendar" aria-label="Адвент-календарь"></section>
+<div class="legend" aria-label="Обозначения">
+  <span><i class="dot yellow"></i> Прошедшие дни</span>
+  <span><i class="dot red"></i> Сегодня</span>
+  <span><i class="dot green"></i> Будущие дни</span>
+</div>
+<footer>С любовью для нашей большой семьи ❤️<br><span class="smallprint">Открытые окошки сохраняются в этом браузере.</span></footer>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="taskTitle">
+  <article class="modal">
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+    <div class="date" id="taskDate"></div>
+    <div class="emoji" id="taskEmoji"></div>
+    <h2 id="taskTitle"></h2>
+    <h3 id="taskDay"></h3>
+    <p id="taskDescription"></p>
+    <p class="note">Самое главное — быть вместе, смеяться и создавать общие воспоминания! 🎄</p>
+    <button class="done" id="done">Закрыть окошко ❤️</button>
+  </article>
+</div>
+<script>
+const YEAR = 2026; // При желании поменяйте год здесь.
+const tasks = [
+["Семейное селфи","Каждый присылает своё сегодняшнее фото. Нужно придумать общее название семейного фотоальбома.","📸"],
+["Угадай, кто?","Один описывает семейного родственника тремя фактами, остальные угадывают.","🕵️"],
+["Открытка","Создать электронную открытку для кого-то из семьи.","💌"],
+["Смешной челлендж","Записать короткое смешное видео с новогодним настроением.","🎬"],
+["Мой город сегодня","Каждый показывает красивое место, улицу или уютный уголок своего города.","🏙️"],
+["Тайный комплимент","Каждый пишет одному члену семьи приятное сообщение. Получатель должен угадать автора.","💝"],
+["Семейная викторина","Кто лучше всех знает привычки, любимые блюда и смешные истории остальных?","❓"],
+["Вкус Рождества","Каждый показывает свой любимый зимний напиток или сладость.","☕"],
+["Фото из прошлого","Найти семейную фотографию и рассказать историю, которую остальные могли забыть.","🖼️"],
+["Кто я?","Загадываем известного человека, героя фильма или мультфильма и задаём вопросы по видеосвязи.","🎭"],
+["Три желания","Каждый называет три желания на следующий год.","⭐"],
+["Кулинарный баттл","Приготовить одинаковое простое блюдо или десерт и сравнить результаты по фото.","🍪"],
+["Угадай факт","Каждый рассказывает о себе два правдивых факта и один выдуманный.","🤫"],
+["Рождественский кинотеатр","Выбираем фильм и смотрим его одновременно.","🍿"],
+["Один день наоборот","Каждый рассказывает, что бы он сделал, если бы на один день поменялся местами с другим членом семьи.","🔄"],
+["Охота за сокровищами","Найти дома что-нибудь красное, самое старое, самое смешное и самое необычное. Прислать фото.","🔎"],
+["Музыкальный привет","Подобрать каждому члену семьи песню, которая напоминает о нём.","🎵"],
+["Рождественский квиз","10 вопросов о Рождестве, традициях и нашей семье.","🎄"],
+["Маленькое доброе дело","Сделать что-нибудь приятное для другого человека и поделиться историей.","❤️"],
+["Конкурс ёлочек","Показать свою ёлку или праздничное украшение. Выбрать победителя.","🎄"],
+["Вопрос родителям","Дети задают родителям три вопроса, которые давно хотели задать.","👨‍👩‍👧‍👦"],
+["Вкус детства","Поделиться рецептом блюда, которое напоминает о доме.","🥧"],
+["Письмо в будущее","Каждый пишет, чего хочет пожелать нашей семье через год.","✉️"],
+["Большое семейное Рождество","Общий видеозвонок, поздравления, семейное фото и открытие маленького сюрприза.","🎁"]
+];
+const key = `family-advent-${YEAR}-opened`;
+let opened = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+const calendar = document.getElementById("calendar");
+const overlay = document.getElementById("overlay");
+let activeDay = null;
+
+function todayNumber(){
+  const now = new Date();
+  if(now.getFullYear() !== YEAR || now.getMonth() !== 11) return 0;
+  return now.getDate();
+}
+function render(){
+  calendar.innerHTML = "";
+  const today = todayNumber();
+  tasks.forEach((task,index)=>{
+    const day=index+1, past=day<today, isToday=day===today, isOpened=opened.has(day);
+    const button=document.createElement("button");
+    button.className="door "+(past||isOpened?"past":isToday?"today":"future");
+    button.type="button";
+    button.disabled=day>today;
+    button.setAttribute("aria-label",`${day} декабря${day>today?", ещё закрыто":", открыть задание"}`);
+    const num=document.createElement("span");num.className="num";num.textContent=day;
+    const icon=document.createElement("span");icon.className="icon";icon.textContent=(past||isOpened)?"⭐":isToday?"🎁":"🎄";
+    const state=document.createElement("span");state.className="state";state.textContent=(past||isOpened)?"ОТКРЫТО":isToday?"ОТКРОЙ МЕНЯ":"СКОРО";
+    button.append(num,icon,state);
+    if(day<=today) button.addEventListener("click",()=>openTask(day));
+    calendar.appendChild(button);
+  });
+}
+function openTask(day){
+  activeDay=day;
+  const [title,description,emoji]=tasks[day-1];
+  document.getElementById("taskDate").textContent=`СЕМЕЙНОЕ ЗАДАНИЕ • ${day} ДЕКАБРЯ`;
+  document.getElementById("taskEmoji").textContent=emoji;
+  document.getElementById("taskTitle").textContent=title;
+  document.getElementById("taskDay").textContent=`День ${day} из 24`;
+  document.getElementById("taskDescription").textContent=description;
+  overlay.classList.add("show");
+  opened.add(day);
+  localStorage.setItem(key,JSON.stringify([...opened]));
+  render();
+  document.getElementById("done").focus();
+}
+function closeTask(){overlay.classList.remove("show");activeDay=null}
+document.getElementById("close").addEventListener("click",closeTask);
+document.getElementById("done").addEventListener("click",closeTask);
+overlay.addEventListener("click",e=>{if(e.target===overlay)closeTask()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeTask()});
+render();
+</script>
+</body>
+</html>
